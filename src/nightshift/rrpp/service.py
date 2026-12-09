@@ -4,8 +4,8 @@ from __future__ import annotations
 import hashlib
 import hmac
 import threading
-from datetime import datetime, timedelta, timezone, tzinfo
-from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+from datetime import datetime, timezone
+from nightshift.timezones import resolve_timezone as _resolve_timezone
 
 from nightshift.rrpp.models import (
     BoundaryPolicy,
@@ -19,19 +19,6 @@ from nightshift.rrpp.models import (
     RRPPTimeWindow,
     RegistrationResult,
 )
-
-_FALLBACK_TIMEZONES: dict[str, tzinfo] = {
-    "UTC": timezone.utc,
-    "Europe/Madrid": timezone(timedelta(hours=1)),
-}
-
-
-def _resolve_timezone(timezone_name: str) -> tzinfo | None:
-    """Resuelve la zona horaria IANA con respaldo para entornos Windows sin tzdata."""
-    try:
-        return ZoneInfo(timezone_name)
-    except ZoneInfoNotFoundError:
-        return _FALLBACK_TIMEZONES.get(timezone_name)
 
 
 _RRPP_HMAC_KEY = b"nightshift-rrpp-synthetic-key-v1"

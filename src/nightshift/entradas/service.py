@@ -234,7 +234,10 @@ class EntradasService:
                     body_summary="",
                     qr_payload="",
                     status=EmailDeliveryStatus.REJECTED_NON_SYNTHETIC,
-                    message="Envio bloqueado: solo se permite el buzon sintetico de prueba configurado.",
+                    message=(
+                        "Envio bloqueado: solo se permite el buzon sintetico "
+                        "de prueba configurado."
+                    ),
                 )
 
             event = self._events[ticket.event_id]

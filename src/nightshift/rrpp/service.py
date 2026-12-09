@@ -7,6 +7,19 @@ import threading
 from datetime import datetime, timedelta, timezone, tzinfo
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
+from nightshift.rrpp.models import (
+    BoundaryPolicy,
+    CommissionSummary,
+    GuestAccessDecision,
+    GuestAccessStatus,
+    GuestList,
+    GuestListRegistration,
+    GuestRegistrationStatus,
+    InvitationLinkResult,
+    RRPPTimeWindow,
+    RegistrationResult,
+)
+
 _FALLBACK_TIMEZONES: dict[str, tzinfo] = {
     "UTC": timezone.utc,
     "Europe/Madrid": timezone(timedelta(hours=1)),
@@ -20,18 +33,6 @@ def _resolve_timezone(timezone_name: str) -> tzinfo | None:
     except ZoneInfoNotFoundError:
         return _FALLBACK_TIMEZONES.get(timezone_name)
 
-from nightshift.rrpp.models import (
-    BoundaryPolicy,
-    CommissionSummary,
-    GuestAccessDecision,
-    GuestAccessStatus,
-    GuestList,
-    GuestListRegistration,
-    GuestRegistrationStatus,
-    InvitationLinkResult,
-    RRPPTimeWindow,
-    RegistrationResult,
-)
 
 _RRPP_HMAC_KEY = b"nightshift-rrpp-synthetic-key-v1"
 _BASE_INVITE_URL = "https://velvetnights.synthetic.local/lista"

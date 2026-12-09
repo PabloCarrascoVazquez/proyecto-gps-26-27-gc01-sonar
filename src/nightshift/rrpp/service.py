@@ -20,19 +20,6 @@ from nightshift.rrpp.models import (
     RegistrationResult,
 )
 
-_FALLBACK_TIMEZONES: dict[str, tzinfo] = {
-    "UTC": timezone.utc,
-    "Europe/Madrid": timezone(timedelta(hours=1)),
-}
-
-
-def _resolve_timezone(timezone_name: str) -> tzinfo | None:
-    """Resuelve la zona horaria IANA con respaldo para entornos Windows sin tzdata."""
-    try:
-        return ZoneInfo(timezone_name)
-    except ZoneInfoNotFoundError:
-        return _FALLBACK_TIMEZONES.get(timezone_name)
-
 
 _RRPP_HMAC_KEY = b"nightshift-rrpp-synthetic-key-v1"
 _BASE_INVITE_URL = "https://velvetnights.synthetic.local/lista"
